@@ -116,3 +116,14 @@ formCancel.addEventListener("click", function () {
 closeButton.addEventListener("click", function () {
     readBox.close();
 });
+function peltCoal() {
+    const coal = document.getElementById("coal"); 
+    const tree = document.getElementById("tree");
+    coal.classList.add("throw");
+
+    setTimeout(() => {
+    coal.classList.remove("throw")
+    tree.classList.add("knocked")
+    setTimeout(() => tree.classList.remove("knocked"),2000);
+    }, 500);
+}

@@ -5,9 +5,10 @@
     position: relative;
     width: fit-content;
     margin: 16px auto;
+    transform-origin: bottom;
 }
 body {
-    background: #0d1b2e;
+    background: #3778e1;
     color: white;
     text-align: center;
     font-family: cursive;
@@ -26,8 +27,8 @@ body {
     outline: 3px dashed gold;
 }
 .outline {
-    background: transparent;
-    color: inherit;
+    background: white;
+    color: #1a1a1a;
 }
 .gift {
     position: absolute;
@@ -63,4 +64,68 @@ body {
 #picker input:checked + img {
     border-color: #d62828;
     background: #ffe5e5;
+}
+dialog {
+    width: 90%;
+    max-width: 350px;
+    padding: 20px;
+    border: 6px solid #d62828;
+    border-radius: 16px;
+    text-align: center;
+}
+
+label{
+    display: block;
+    margin-top: 12px;
+}
+#tree {
+    transition: transform 0.5s ease;
+}
+#tree.knocked {
+    transform: rotate(90deg) translateY(40px);
+}
+#coal {
+    position: fixed;
+    top: 40%;
+    left: -40px;
+    width: 40px;
+    font-size: 32px;
+    pointer-events: none;
+    z-index: 10;
+    transition: transform 0.5s ease;
+}
+#coal.throw {
+    transform: translateX(750px) rotate(360deg);
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(3px 3px at 20px 30px, #ffffff, transparent),
+        radial-gradient(4px 4px at 90px 80px, #ffffff, transparent),
+        radial-gradient(2px 2px at 160px 50px, #ffffff, transparent),
+        radial-gradient(3px 3px at 230px 120px, #ffffff, transparent),
+        radial-gradient(4px 4px at 310px 40px, #ffffff, transparent);
+    background-size: 350px 350px;
+    animation: snowfall 8s linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 0 350px;
+    }
+}
+#ground {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: -1;
+    pointer-events: none;
 }
